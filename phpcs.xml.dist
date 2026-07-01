@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<ruleset name="AIOSEO Project">
+	<description>WordPress Coding Standards for the AIOSEO Project plugin.</description>
+
+	<file>aioseo-project.php</file>
+	<file>src</file>
+	<file>tests/phpunit</file>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<!-- Only scan files that are our own PHP. -->
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/dist/*</exclude-pattern>
+
+	<rule ref="WordPress">
+		<!-- PSR-4 file naming, not WP's class-*.php scheme. -->
+		<exclude name="WordPress.Files.FileName"/>
+	</rule>
+
+	<config name="minimum_supported_wp_version" value="6.0"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array" value="aioseo-project"/>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array" value="aioseo_project,AIOSEO_PROJECT,AIOSEOProject"/>
+		</properties>
+	</rule>
+</ruleset>
