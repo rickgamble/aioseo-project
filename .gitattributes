@@ -1,0 +1,9 @@
+# Normalize line endings: store text files with LF in the repo.
+* text=auto eol=lf
+
+# Binary files Git should never touch.
+*.png binary
+*.jpg binary
+*.gif binary
+*.woff binary
+*.woff2 binary
